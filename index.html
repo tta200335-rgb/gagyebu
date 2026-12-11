@@ -130,8 +130,9 @@ function renderStats(){
  entries.forEach(e=>{if(!e.date||e.date<a||e.date>b)return;const r=ms.find(x=>e.date.startsWith(x.m));if(!r)return;if(e.kind==="in")r.i+=e.amount;else{r.o+=e.amount;byCat[e.cat]=(byCat[e.cat]||0)+e.amount}});
  const ti=ms.reduce((s,x)=>s+x.i,0),to=ms.reduce((s,x)=>s+x.o,0),mx=Math.max(1,...ms.map(x=>Math.max(x.i,x.o)));
  const l=ms[ms.length-1];$("period").textContent=span==="c"?a.replace(/-/g,".")+" ~ "+b.replace(/-/g,"."):ms[0].y+"."+ms[0].n+" ~ "+l.y+"."+l.n;
+ const fi=ms.findIndex(x=>x.i||x.o),nm=fi<0?1:ms.length-fi;
  const kv=document.createElement("div");kv.className="kv";
- [["총 수입",won(ti),"i"],["총 지출",won(to),"o"],["순수익",won(ti-to),""],["월평균 지출",won(Math.round(to/ms.length)),""]].forEach(([k,v,c])=>{const s=document.createElement("span");s.textContent=k;const b=document.createElement("b");b.textContent=v;if(c)b.className=c;s.append(b);kv.append(s)});
+ [["총 수입",won(ti),"i"],["총 지출",won(to),"o"],["순수익",won(ti-to),""],["월평균 지출 ("+nm+"개월)",won(Math.round(to/nm)),""]].forEach(([k,v,c])=>{const s=document.createElement("span");s.textContent=k;const b=document.createElement("b");b.textContent=v;if(c)b.className=c;s.append(b);kv.append(s)});
  box.append(kv);
  ms.forEach(x=>{const r=document.createElement("div");r.className="mrow";const lb=document.createElement("span");lb.textContent=(x.y!==l.y?String(x.y).slice(2)+".":"")+x.n+"월";const bs=document.createElement("div");bs.className="bs";[["bi",x.i],["bo",x.o]].forEach(([c,v])=>{const i=document.createElement("i");i.className=c;i.style.width=(v/mx*100)+"%";bs.append(i)});const em=document.createElement("em");em.textContent=won(x.i-x.o);em.className=x.i-x.o<0?"o":"i";r.append(lb,bs,em);box.append(r)});
  const cs=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,5);
